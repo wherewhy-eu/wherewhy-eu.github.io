@@ -11,8 +11,8 @@ $('#side').innerHTML=`<header id="brand"><a href="../index.html" target="_top"><
 <input type="search" id="q" placeholder="Search sites or countries" aria-label="Search"><div class="row"><select id="fc" aria-label="Country"></select><select id="ft" aria-label="Type"><option value="">All types</option>${Object.entries(CAT).map(([k,v])=>`<option value="${esc(k)}">${esc(v[0])}</option>`).join('')}</select></div>
 ${C.limites?`<label class="chk"><input type="checkbox" id="fk"> Only sites with a published boundary</label>`:''}${namesChk()}<p class="nav"><button class="link" id="bmet">Method and limits</button><button class="link" id="bcmp"></button></p><p id="cnt" aria-live="polite"></p><ul id="list"></ul></section><section id="site" hidden></section>`;
 $('#fc').innerHTML='<option value="">All countries</option>'+[...new Set(S.flatMap(s=>s.iso))].filter(c=>!M.coe||M.coe.includes(c)).map(c=>[country(c),c]).sort((a,b)=>a[0].localeCompare(b[0],'en')).map(([n,c])=>`<option value="${c}">${esc(n)}</option>`).join('');
-const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:C.mapa.centro,zoom:C.mapa.zoom,attributionControl:{compact:false,customAttribution:esc(C.creditos)}});
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.addControl(new maplibregl.ScaleControl());
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:C.mapa.centro,zoom:C.mapa.zoom,attributionControl:{compact:matchMedia('(max-width:800px)').matches,customAttribution:esc(C.creditos)}});
+window.WW_MAP=map;map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.addControl(new maplibregl.ScaleControl());
 let cur=null,comp=null,ctl=null,uc=null,metres=C.envolvente.inicial,tab='leitura',vis={buildings:true,pois:true,green:false,walk:false},lcYear=0,R=null;
 const ready=new Promise(r=>map.on('load',r)),set=(id,f)=>map.getSource(id)?.setData(FC(f));
 // comparacao guardada so neste navegador; apenas indicadores agregados

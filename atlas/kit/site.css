@@ -1,0 +1,20 @@
+/* where&why · camada do atlas publicado no site. O computador so ganha a seta; tudo o resto vive abaixo de 800 px. */
+#brand{display:flex;align-items:center;gap:12px}#back{display:grid;place-items:center;width:28px;height:32px;margin-left:-8px;color:var(--ink2);border-radius:3px}#back:hover{color:var(--blue)}#back svg{width:18px;height:18px}
+#grab,#key{display:none}
+@media(max-width:800px){
+body{display:block;height:100dvh;overscroll-behavior:none}#map{position:fixed;inset:0;height:auto}
+#brand{position:fixed;z-index:4;top:calc(10px + env(safe-area-inset-top));left:10px;margin:0;padding:0 14px 0 4px;gap:2px;height:44px;border:1px solid var(--line);border-radius:3px}#brand img{height:22px}#back{width:40px;height:42px;margin:0}
+aside{position:fixed;z-index:5;left:0;right:0;bottom:0;height:var(--sh,96px);padding:0 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:12px 12px 0 0;box-shadow:0 -2px 18px #0b245426;transition:height .28s cubic-bezier(.3,.7,.2,1);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+aside.drag{transition:none}aside[data-s=peek]{overflow:hidden}aside[data-s=peek]>section{visibility:hidden}
+#grab{all:unset;box-sizing:border-box;display:block;position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -20px;width:calc(100% + 40px);padding:9px 20px 11px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}#grab:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#grab i{display:block;width:38px;height:4px;border-radius:2px;background:#c6ced9;margin:0 auto}#grab b,#grab span{display:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+aside[data-s=peek] #grab b{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em;margin-top:9px}aside[data-s=peek] #grab span{display:block;font-size:13px;color:var(--ink2)}
+#home:not([hidden]){display:flex;flex-direction:column}#home>*{order:3}#home>h1{order:0;font-size:20px}#home>#q{order:1}#home>.row{order:2}#home>#cnt{order:4}#home>#list{order:5}#home .lead{font-size:14px;margin:12px 0 4px}
+input[type=search],select{font-size:16px;min-height:44px}.chk{min-height:40px;margin:0}input[type=checkbox]{width:18px;height:18px}.nav{margin:6px 0 0}.nav .link{min-height:40px;font-size:14px}#list button{padding:12px 0}.comps button{padding:12px 0}
+.btn{min-height:40px;padding:8px 14px}.tabs{gap:0;justify-content:space-between}.tabs button{padding:11px 4px;font-size:14px}#site h2{margin-top:12px}
+#key{display:block;position:fixed;z-index:3;right:10px;top:calc(82px + env(safe-area-inset-top));min-width:44px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:13px;cursor:pointer}
+#legend.open{display:block;z-index:3;right:10px;bottom:auto;top:calc(124px + env(safe-area-inset-top))}
+.maplibregl-ctrl-top-right{top:env(safe-area-inset-top)}.maplibregl-ctrl-bottom-right{bottom:var(--sh,96px);transition:bottom .28s}.maplibregl-ctrl-bottom-left{display:none}.maplibregl-ctrl-attrib{font-size:11px}
+dialog{width:100vw;max-width:none;max-height:none;height:100dvh;margin:0;border:0;border-radius:0}dialog header{padding:12px 20px}dialog .body{padding:4px 20px 28px}dialog header .link{min-height:44px}
+}
+@media(max-width:800px) and (prefers-reduced-motion:reduce){aside,.maplibregl-ctrl-bottom-right{transition:none}}
