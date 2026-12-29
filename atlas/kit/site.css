@@ -14,7 +14,7 @@ input[type=search],select{font-size:16px;min-height:44px}.chk{min-height:40px;ma
 .btn{min-height:40px;padding:8px 14px}.tabs{gap:0;justify-content:space-between}.tabs button{padding:11px 4px;font-size:14px}#site h2{margin-top:12px}
 #key{display:block;position:fixed;z-index:3;right:10px;top:calc(82px + env(safe-area-inset-top));min-width:44px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:13px;cursor:pointer}
 #legend.open{display:block;z-index:3;right:10px;bottom:auto;top:calc(124px + env(safe-area-inset-top))}
-.maplibregl-ctrl-top-right{top:env(safe-area-inset-top)}.maplibregl-ctrl-bottom-right{bottom:var(--sh,96px);transition:bottom .28s}.maplibregl-ctrl-bottom-left{display:none}.maplibregl-ctrl-attrib{font-size:11px}
+.maplibregl-ctrl-top-right{top:env(safe-area-inset-top)}.maplibregl-ctrl-bottom-right{bottom:var(--sh,96px);transition:bottom .28s}.maplibregl-ctrl-bottom-left{display:none}.maplibregl-ctrl-attrib{font-size:11px}summary.maplibregl-ctrl-attrib-button{margin:0}
 dialog{width:100vw;max-width:none;max-height:none;height:100dvh;margin:0;border:0;border-radius:0}dialog header{padding:12px 20px}dialog .body{padding:4px 20px 28px}dialog header .link{min-height:44px}
 }
 @media(max-width:800px) and (prefers-reduced-motion:reduce){aside,.maplibregl-ctrl-bottom-right{transition:none}}
