@@ -197,3 +197,31 @@ footer .wrap{padding-block:clamp(64px,8vw,112px) 36px}footer .mail{font-size:cla
  .dif>div:not(.dh){padding-block:clamp(14px,1.6vw,22px)}
 }
 @media(min-width:901px){.demo .ctl{margin-bottom:12px}.demo .ctl output,.demo .ctl+p{margin:0}.demo #say{font-size:15.5px;margin-top:8px}.demo .stage{height:clamp(280px,31vw,420px)}.dif>div:not(.dh) p{font-size:clamp(17px,1.6vw,22px)}.whatif .opt{padding-block:12px}}
+/* revisao 9: topo que diz logo o que fazemos; perguntas sempre visiveis que mudam o mapa; Contact azul na barra */
+.hh{font-size:clamp(36px,4.4vw,64px);line-height:1.04;letter-spacing:-.035em;margin:0 0 22px;max-width:12em}
+.hero .big{margin-bottom:30px;max-width:30em}
+.qt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8fa6cc;margin:0 0 10px}
+.hq{list-style:none;margin:0 0 26px;padding:0;border-left:1px solid #35507f}
+.hq li{position:relative;padding:7px 0 7px 18px}
+.hq li::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:3px;background:var(--sky);transform:scaleY(0);transition:transform .35s}
+.hq li.on::before{transform:scaleY(1)}
+.hq button{all:unset;box-sizing:border-box;cursor:pointer;display:block;font-size:clamp(18px,1.55vw,22px);line-height:1.3;font-weight:560;letter-spacing:-.012em;color:#7f97c2;transition:color .3s}
+.hq button:hover,.hq li.on button{color:#fff}
+.hq a{display:block;width:max-content;font-size:14px;font-weight:560;color:var(--sky);text-decoration:none;max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .3s,margin .3s}
+.hq a::after{content:" \2192"}
+.hq li.on a{max-height:2em;opacity:1;margin-top:4px}
+.hq a:hover{text-decoration:underline}
+.hq li.on button{position:relative}.hq li.on button::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:#ffc857;animation:prog var(--rot,5s) linear forwards}.paused .hq li.on button::after{animation-play-state:paused}.held .hq button::after{display:none}
+.soft-cta{margin:0;font-size:15px}.soft-cta a{color:#cfdbee;text-decoration:none;border-bottom:1px solid #35507f;padding-bottom:2px}.soft-cta a::after{content:" \2192"}.soft-cta a:hover{color:#fff;border-color:var(--sky)}
+nav.main a.navbtn{background:var(--blue);color:#fff;padding:6px 16px;border-radius:4px;border:0}
+nav.main a.navbtn:hover{background:#0a58ca}
+@media(max-width:900px){
+ .hero .hh{order:0;margin:0}.hero .big{order:1;margin:0}.hero .qt{order:2;margin:0 0 -10px}.hero .hq{order:3;margin:0}.hero .stage{order:4;height:min(78vw,360px)}.hero .soft-cta{order:5}
+ .js nav.main a.navbtn,.js nav.main a.navbtn:hover{color:#fff;margin-top:22px;text-align:center;padding:16px;border:0;font-size:21px;box-shadow:none}
+}
+/* revisao 9: fundador numa faixa horizontal quando esta sozinho */
+.ppl.one{grid-template-columns:1fr;max-width:1060px}
+.ppl.one>div{display:grid;grid-template-columns:52px minmax(0,.75fr) minmax(0,1.5fr);gap:0 clamp(20px,3vw,44px);align-items:start;border-top:1px solid var(--line);padding-top:26px}
+.ppl.one svg{margin:0}.ppl.one .nm p{margin:0}.ppl.one .sm{margin:0;max-width:52ch}
+.ppl.one a.in{white-space:nowrap;margin-left:4px}.ppl.one a.in::after{content:" \2192"}
+@media(max-width:900px){.ppl.one>div{grid-template-columns:44px minmax(0,1fr);gap:14px 16px;padding-top:20px}.ppl.one svg{width:44px;height:44px}.ppl.one .sm{grid-column:1/-1}}

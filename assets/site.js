@@ -78,7 +78,7 @@ class Stage{constructor(el){this.el=el;this.cv=$('canvas',el);this.th=el.dataset
 const stages=new Map();$$('.stage').forEach(el=>{const s=new Stage(el);stages.set(el,s);if(el.dataset.view)s.show(el.dataset.view,false);s.size()});
 if(document.fonts)document.fonts.ready.then(()=>stages.forEach(s=>s.paint()));
 /* --- abertura --- */
-const ask=$('.ask');if(ask){const B=$$('button',ask),S=stages.get($('.hero .stage')),C=$$('.cap>div');let k=0,tm=0;const go=(i,w=true)=>{k=i;B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));C.forEach((c,j)=>c.hidden=j!==i);S.show(B[i].dataset.v,w)};go(0,false);let first=1;const pick=rota($('.hero'),3,i=>{if(first){first=0;return}go(i)},5200);B.forEach((b,i)=>b.onclick=()=>pick(i))}
+const hq=$('.hq');if(hq){const D=$$('li',hq),S=stages.get($('.hero .stage'));let first=1;const go=i=>{D.forEach((d,j)=>{d.classList.toggle('on',j===i);$('button',d).setAttribute('aria-pressed',j===i)});S.show(D[i].dataset.v,!first);first=0};const pick=rota($('.hero'),D.length,go,5600);D.forEach((d,i)=>$('button',d).onclick=()=>pick(i))}
 /* --- demonstracao de Lisboa: prioridades, sem percentagens nos controlos --- */
 const D=$('.demo');if(D){const S=stages.get($('.stage',D)),I=$$('input',D),P={...START};let sel=t0[0],raf=0;const names=['Younger residents','Adult residents','Places to eat or drink','Public transport'],C4=['#0b2454','#0d6efd','#6fb0fd','#bcdcff'];
  const word=i=>{const q=i.value-50,m=Math.abs(q),x=q<0?i.dataset.a:i.dataset.b;return m<5?'Both count the same':(m<16?'A little more priority to ':m<31?'More priority to ':'Much more priority to ')+x};
