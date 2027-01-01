@@ -295,3 +295,6 @@ section[id]{scroll-margin-top:72px}details[id]{scroll-margin-top:180px}
 /* conselho e fundador, so em computador: uma grelha de tres colunas, sem vazios */
 @media(min-width:901px){.cn{--g:clamp(24px,3vw,44px);display:block}.cn>div:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);align-items:start}.cn h2{grid-row:1/3;margin:0}.cn>div:first-child p{grid-column:2/4;max-width:none}.cn .cns{margin-top:4px}.cng{gap:var(--g);margin-top:26px}
 .cn+.ppl.one>div{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}.cn+.ppl.one .sm{grid-column:2/4;font-size:15px}.cn+.ppl.one a.in{position:absolute;left:0;bottom:0;margin:0}.cn+.ppl.one>div{padding-bottom:34px}}
+/* botao de lingua */nav.main a.lng{font-weight:560;font-size:14.5px}
+@media(min-width:901px){html:lang(pt) .mzl button{grid-template-columns:30px 122px minmax(0,1fr)}}
+nav.main a.lng{color:#5d6f8c}@media(max-width:900px){.js nav.main a.lng{color:#b3c3de}}
